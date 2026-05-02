@@ -1,22 +1,37 @@
-# Multi-Agent Corporate Finance Decision Analysis System
+# 🚀 Multi-Agent Corporate Finance Decision Analysis System
 
-A comprehensive multi-agent AI system that performs corporate finance decision analysis using LangGraph and OpenAI. The system produces scenario-based comparison tables that mirror real corporate finance workflows.
+A powerful, production-ready **multi-agent AI system** that performs deep **corporate finance decision analysis** using LangGraph and OpenAI. Designed to mirror real-world finance workflows, it delivers **scenario-driven insights** through clean, structured Markdown outputs.
 
-## Features
+---
 
-- **Multi-Agent Workflow**: 8 specialized nodes working together to analyze finance decisions
-- **Decision-Type Aware**: 5 distinct decision types, each with tailored metrics, prompts, and sensitivity variables
-- **Scenario-Based Analysis**: Downside, Base, and Upside scenario modeling
-- **Structured Output**: All outputs are Markdown tables (no narrative-only content)
-- **LangSmith Integration**: Full tracing support for debugging and analysis
-- **Type-Safe**: Strict TypeScript with comprehensive type definitions
-- **Error Handling**: Graceful degradation with clear error reporting
+## ✨ Key Features
 
-## Architecture
+🔹 **Multi-Agent Intelligence**
+8 specialized agents collaborate to simulate real finance decision-making workflows
 
-The system follows a multi-agent workflow:
+🔹 **Decision-Type Aware**
+5 tailored decision frameworks with custom metrics, prompts, and sensitivities
 
-```
+🔹 **Scenario Modeling**
+Analyze **Downside / Base / Upside** cases for robust decision-making
+
+🔹 **Structured Outputs Only**
+📊 Clean Markdown tables — no vague narrative dumps
+
+🔹 **LangSmith Integration**
+Full tracing for debugging, observability, and optimization
+
+🔹 **Type-Safe Architecture**
+Strict TypeScript with strong typing across the system
+
+🔹 **Resilient Error Handling**
+Graceful degradation + transparent error reporting
+
+---
+
+## 🧠 System Architecture
+
+```text
 Start Node (Validation)
     ↓
 Strategy/Fundamentals Node (Define what matters)
@@ -34,197 +49,210 @@ Decision/Integration Node (Make recommendation)
 Completion Node (Generate final file)
 ```
 
-## Prerequisites
+---
 
-- Node.js 20+ (LTS recommended)
-- npm
-- OpenAI API key
+## ⚙️ Prerequisites
 
-## Installation
+* 🟢 Node.js 20+ (LTS recommended)
+* 📦 npm
+* 🔑 OpenAI API Key
 
-1. Clone the repository:
+---
+
+## 📦 Installation
+
+### 1. Clone the Repository
+
 ```bash
 git clone <repository-url>
 cd Corporate-Financial-Analysis-Agent
 ```
 
-2. Install dependencies:
+### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
-3. Set up environment variables:
+### 3. Configure Environment Variables
 
-   Create a `.env` file in the root directory (see `.env.example` for template):
-   ```env
-   OPENAI_API_KEY=your_openai_api_key_here
-   ```
+Create a `.env` file in the root:
 
-   **Note**: The `.env` file is not created automatically for security reasons. You must create it manually.
-
-   See `SETUP.md` for detailed setup instructions.
-
-Optional: For LangSmith tracing:
+```env
+OPENAI_API_KEY=your_openai_api_key_here
 ```
+
+⚠️ The `.env` file is **not auto-created** for security reasons.
+
+👉 See `SETUP.md` for full setup instructions.
+
+---
+
+### 🔍 Optional: Enable LangSmith Tracing
+
+```env
 LANGCHAIN_API_KEY=your_langsmith_api_key_here
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_PROJECT=corporate-finance-analysis
 ```
 
-## Configuration
+---
 
-Edit `config.json` to customize global run settings:
-- Scenario names (Downside / Base Case / Upside)
-- Required metrics list
-- Sensitivity analysis ranges
-- OpenAI model and token settings (`gpt-4o` by default)
-- Output directory and filename pattern
+## 🛠 Configuration
 
-Decision-type-specific behavior — metrics, value driver hints, assumption variables, and per-node system prompts — is defined in `src/decision-config.ts`.
+Modify `config.json` to customize:
 
-## Usage
+* Scenario labels (Downside / Base / Upside)
+* Required metrics
+* Sensitivity ranges
+* OpenAI model settings (`gpt-4o` default)
+* Output paths and naming
 
-All three arguments are **required**. The system will exit with an error if any are missing or invalid.
+📌 Decision-specific behavior lives in:
 
-### Basic Usage
+```
+src/decision-config.ts
+```
+
+---
+
+## ▶️ Usage
+
+All **3 arguments are required**.
+
+### Basic Run
 
 ```bash
 npm run build
 npm start -- "<business_problem>" "<strategic_objective>" "<decision_type>"
 ```
 
-### Development Mode
+### Dev Mode
 
 ```bash
 npm run dev -- "<business_problem>" "<strategic_objective>" "<decision_type>"
 ```
 
-### Command Line Arguments
+---
 
-| # | Argument | Required | Description |
-|---|----------|----------|-------------|
-| 1 | `business_problem` | Yes | The finance decision to analyze (min 10 characters) |
-| 2 | `strategic_objective` | Yes | The guiding decision criterion with measurable targets |
-| 3 | `decision_type` | Yes | One of the 5 valid decision types (see table below) |
+## 📥 CLI Arguments
 
-## Decision Type Reference
+| # | Argument              | Required | Description                     |
+| - | --------------------- | -------- | ------------------------------- |
+| 1 | `business_problem`    | ✅        | Finance decision (min 10 chars) |
+| 2 | `strategic_objective` | ✅        | Measurable goal                 |
+| 3 | `decision_type`       | ✅        | One of 5 supported types        |
 
-| `decision_type` | When to Use | Example |
-|-----------------|-------------|---------|
-| `acquisition_vs_organic` | Choosing between acquiring a company vs growing internally | Acquire TaskPilot or grow to $50M ARR organically? |
-| `capital_budgeting` | Evaluating a specific capital investment or project | Invest $15M in new manufacturing line? |
-| `debt_vs_equity` | Deciding how to raise capital | Issue bonds at 6.5% or a secondary equity offering? |
-| `market_entry` | Evaluating entry into a new market or geography | Enter Southeast Asian market with $8M investment? |
-| `cost_reduction` | Evaluating a cost-cutting or efficiency initiative | Automate data workflows for $4M to save $2.5M/year? |
+---
 
-### Examples by Decision Type
+## 🧭 Decision Types
 
-```bash
-# Acquisition vs Organic Growth
-npm start -- \
-  "FlowOps must choose between acquiring TaskPilot or pursuing organic growth to reach \$50M ARR within 24 months while keeping burn controllable." \
-  "Reach \$50M ARR within 24 months while keeping burn controllable and maintaining product quality" \
-  "acquisition_vs_organic"
+| Type                     | Use Case               | Example                     |
+| ------------------------ | ---------------------- | --------------------------- |
+| `acquisition_vs_organic` | Buy vs build           | Acquire vs grow to $50M ARR |
+| `capital_budgeting`      | Investment evaluation  | $15M manufacturing line     |
+| `debt_vs_equity`         | Capital structure      | Bonds vs equity issuance    |
+| `market_entry`           | New market expansion   | Enter Southeast Asia        |
+| `cost_reduction`         | Efficiency initiatives | Automation ROI              |
 
-# Capital Budgeting
-npm start -- \
-  "TechCorp is evaluating a \$15M investment in a new automated manufacturing line that would increase production capacity by 40% and reduce per-unit costs by 25% over a 5-year horizon." \
-  "Achieve positive NPV with IRR above 15% hurdle rate and payback within 3 years" \
-  "capital_budgeting"
+---
 
-# Debt vs Equity
-npm start -- \
-  "GlobalTech needs to raise \$50M to fund its expansion and must decide between issuing corporate bonds at 6.5% or a secondary equity offering at \$45/share." \
-  "Minimize WACC while maintaining investment-grade credit rating and limiting EPS dilution below 10%" \
-  "debt_vs_equity"
+## 💡 Example Commands
 
-# Market Entry
-npm start -- \
-  "CloudServe is evaluating entry into the Southeast Asian market with an estimated TAM of \$2B and 12% annual growth, requiring \$8M initial investment." \
-  "Achieve 2% market share within 3 years with positive ROI and break-even within 24 months" \
-  "market_entry"
-
-# Cost Reduction
-npm start -- \
-  "DataFlow is considering a company-wide automation initiative replacing manual workflows, requiring \$4M upfront investment expected to reduce operational costs by \$2.5M annually." \
-  "Achieve payback within 18 months with sustained annual savings of at least \$2M and minimal disruption to operations" \
-  "cost_reduction"
-```
-
-## Running from a Case Study File
-
-Use `scripts/run-case.mjs` to run a case study from a `.md` file. This wrapper makes a single OpenAI call to extract the three required CLI arguments from the case study text, previews them for your approval, and then launches the pipeline.
+### Acquisition vs Organic Growth
 
 ```bash
-npm run run-case -- <path-to-case-study.md>
+npm start -- \
+"FlowOps must choose between acquiring TaskPilot or pursuing organic growth to reach $50M ARR within 24 months while keeping burn controllable." \
+"Reach $50M ARR within 24 months while keeping burn controllable and maintaining product quality" \
+"acquisition_vs_organic"
 ```
 
-**Example:**
+### Capital Budgeting
+
 ```bash
-npm run run-case -- TEST_CASES/CASE_STUDY_CloudSync_AgentVersion.md
+npm start -- \
+"TechCorp is evaluating a $15M investment in a new automated manufacturing line..." \
+"Achieve IRR > 15% and payback < 3 years" \
+"capital_budgeting"
 ```
 
-The wrapper will:
-1. Read the case study file
-2. Extract `business_problem`, `strategic_objective`, and `decision_type` via a single LLM call
-3. Display the extracted values for review
-4. Prompt you to approve or manually edit any field before running
-5. Execute the full multi-agent pipeline
+### Debt vs Equity
 
-## Output
-
-The system generates a Markdown file in the `outputs/` directory containing:
-
-- Value Drivers table
-- Assumptions & Scenarios table
-- Metric Comparison table
-- Cash Flow Summary table
-- Sensitivity Analysis tables
-- Decision Fragility table
-- Scenario Decision table
-- Final Recommendation table
-
-Debug logs for each node's LLM attempts are written to the `debug/` directory.
-
-## Project Structure
-
-```
-Corporate-Financial-Analysis-Agent/
-├── src/
-│   ├── index.ts               # Main entry point
-│   ├── types.ts               # State and config interfaces
-│   ├── config.ts              # Config loading
-│   ├── graph.ts               # Graph construction
-│   ├── decision-config.ts     # Per-decision-type metrics, prompts, hints
-│   ├── nodes/
-│   │   ├── start.ts
-│   │   ├── strategy.ts
-│   │   ├── risk-challenge.ts
-│   │   ├── finance-lead.ts
-│   │   ├── modeling.ts
-│   │   ├── risk-stress.ts
-│   │   ├── decision.ts
-│   │   └── completion.ts
-│   └── utils/
-│       ├── table-parser.ts
-│       ├── validators.ts
-│       └── logger.ts
-├── scripts/
-│   └── run-case.mjs           # Case-study wrapper CLI
-├── TEST_CASES/                # Markdown case study files
-├── outputs/                   # Generated analysis reports
-├── debug/                     # Per-node LLM attempt logs
-├── dist/                      # Compiled JavaScript output
-├── config.json                # Global run configuration
-├── .env                       # Environment variables (not in git)
-├── .env.example               # Example environment variables
-├── package.json
-├── tsconfig.json
-├── SETUP.md
-└── README.md
+```bash
+npm start -- \
+"GlobalTech must raise $50M via bonds or equity..." \
+"Minimize WACC and limit dilution <10%" \
+"debt_vs_equity"
 ```
 
-## Development
+---
+
+## 📄 Run from Case Study File
+
+```bash
+npm run run-case -- <case-study.md>
+```
+
+### What Happens:
+
+1. 📖 Reads file
+2. 🤖 Extracts required inputs (1 LLM call)
+3. 👀 Shows preview
+4. ✏️ Lets you edit
+5. 🚀 Runs full pipeline
+
+---
+
+## 📊 Output
+
+Generated Markdown file includes:
+
+* 📌 Value Drivers
+* 📌 Assumptions & Scenarios
+* 📌 Metric Comparisons
+* 📌 Cash Flow Summary
+* 📌 Sensitivity Analysis
+* 📌 Decision Fragility
+* 📌 Scenario Decisions
+* 📌 Final Recommendation
+
+📁 Stored in:
+
+```
+outputs/
+```
+
+🐞 Debug logs:
+
+```
+debug/
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+├── index.ts
+├── types.ts
+├── config.ts
+├── graph.ts
+├── decision-config.ts
+├── nodes/
+└── utils/
+
+scripts/
+TEST_CASES/
+outputs/
+debug/
+dist/
+```
+
+---
+
+## 🧪 Development
 
 ### Build
 
@@ -238,37 +266,59 @@ npm run build
 npm run type-check
 ```
 
-### Environment Variables
+---
 
-- `OPENAI_API_KEY` (required): Your OpenAI API key
-- `LANGCHAIN_API_KEY` (optional): LangSmith API key for tracing
-- `LANGCHAIN_TRACING_V2` (optional): Set to `"true"` to enable tracing
-- `LANGCHAIN_PROJECT` (optional): Project name in LangSmith (default: `"corporate-finance-analysis"`)
-- `NODE_ENV` (optional): `"development"` for verbose logging, `"production"` for minimal logs
+## 🔐 Environment Variables
 
-## Error Handling
+| Variable             | Required | Description    |
+| -------------------- | -------- | -------------- |
+| OPENAI_API_KEY       | ✅        | OpenAI API Key |
+| LANGCHAIN_API_KEY    | ❌        | LangSmith Key  |
+| LANGCHAIN_TRACING_V2 | ❌        | Enable tracing |
+| LANGCHAIN_PROJECT    | ❌        | Project name   |
+| NODE_ENV             | ❌        | dev / prod     |
 
-The system includes comprehensive error handling:
+---
 
-- **Fatal Errors**: Halt execution immediately (e.g., missing API key, invalid or missing `decision_type`, inputs below minimum length)
-- **Validation Errors**: Retry once, then proceed or halt
-- **Business Logic Errors**: Warnings, proceed with caution
+## ⚠️ Error Handling
 
-All errors are logged and included in the final output file.
+| Type       | Behavior                    |
+| ---------- | --------------------------- |
+| Fatal      | Stops execution immediately |
+| Validation | Retry once                  |
+| Logic      | Warn + continue             |
 
-## LangSmith Tracing
+✔ All errors logged and included in output
 
-When enabled, all LLM calls and node executions are traced in LangSmith. This allows you to:
+---
 
-- Review prompts and outputs for each node
-- Identify bottlenecks
-- Debug validation failures
-- Track token usage and costs
+## 📈 LangSmith Tracing
 
-## License
+When enabled:
+
+* 🔍 Inspect each node
+* 🧠 View prompts/responses
+* ⚡ Identify bottlenecks
+* 💰 Track token usage
+
+---
+
+## 📜 License
 
 MIT
 
-## Contributing
+---
 
-Contributions are welcome! Please ensure all code follows the TypeScript strict mode and includes proper error handling.
+## 🤝 Contributing
+
+Contributions welcome!
+
+✔ Follow strict TypeScript
+✔ Add proper error handling
+✔ Maintain consistency with architecture
+
+---
+
+## 🏁 Final Note
+
+This system is designed to feel like working with a **real finance team**, not just an AI tool. Use it to **pressure-test decisions, explore scenarios, and reduce risk with structured clarity.**
